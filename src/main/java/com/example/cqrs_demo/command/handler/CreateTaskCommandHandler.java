@@ -17,6 +17,7 @@ public class CreateTaskCommandHandler {
     private final TaskRepository taskRepository;
 
     public UUID handle(CreateTaskCommand command) {
+        log.info("Processando comando de criação de tarefa: {}", command.title());
 
         Task task = new Task(command.title(), command.description());
 
