@@ -28,9 +28,9 @@ public class TaskCommandController {
                 .body(taskId);
     }
 
-    @PutMapping("/id/complete")
-    public ResponseEntity<Void> completeTask (@Valid @RequestBody CompleteTaskCommand command) {
-        completeTaskCommandHandler.handle(command);
+    @PutMapping("/{id}/complete")
+    public ResponseEntity<Void> completeTask(@PathVariable UUID id) {
+        completeTaskCommandHandler.handle(new CompleteTaskCommand(id));
         return ResponseEntity
                 .status(HttpStatus.NO_CONTENT)
                 .build();
